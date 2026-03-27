@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hex Breaker 風スロット（単画面・古いIGTビデオ風 / ファンメイド）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="machine" role="application" aria-label="Hex Breaker 風スロット（単画面・古いIGTビデオ風）">
+
+    <header class="topper" aria-hidden="true">
+      <div class="topper__plate">
+        <div class="topper__logo">HEX <span>BREAKER</span></div>
+        <div class="topper__tag">VIDEO SLOT • FAN-MADE DEMO</div>
+      </div>
+      <div class="topper__neon"></div>
+    </header>
+
+    <main class="body">
+      <section class="bezel" aria-label="単画面表示部">
+        <div class="bezel__rim"></div>
+
+        <div class="vfd" aria-label="メータ表示">
+          <div class="vfd__item"><div class="vfd__k">CREDITS</div><div class="vfd__v" id="credits">1000</div></div>
+          <div class="vfd__item"><div class="vfd__k">BET</div><div class="vfd__v" id="bet">10</div></div>
+          <div class="vfd__item"><div class="vfd__k">FREE</div><div class="vfd__v" id="fs">0</div></div>
+          <div class="vfd__item"><div class="vfd__k">WIN</div><div class="vfd__v" id="lastWin">0</div></div>
+          <div class="vfd__mode" id="modeBadge" title="通常/フリースピン">NORMAL</div>
+        </div>
+
+        <div class="crt" aria-label="ゲーム画面">
+          <div class="crt__glass">
+            <div class="crt__glare" aria-hidden="true"></div>
+            <div class="crt__scanlines" aria-hidden="true"></div>
+            <div class="crt__noise" aria-hidden="true"></div>
+            <div class="crt__content">
+              <div class="reels" id="reels" aria-live="polite"></div>
+              <div class="message" id="message" role="status" aria-live="polite">SPIN を押してください</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="panel" aria-label="ボタンパネル">
+        <div class="panel__row">
+          <button class="btn btn--small" id="betDown" type="button">BET −</button>
+          <button class="btn btn--small" id="betUp" type="button">BET ＋</button>
+          <button class="btn btn--small" id="maxBet" type="button">MAX BET</button>
+          <button class="btn btn--small" id="auto10" type="button">AUTO 10</button>
+          <button class="btn btn--small" id="paytable" type="button">PAYTABLE</button>
+          <button class="btn btn--small btn--danger" id="reset" type="button">RESET</button>
+        </div>
+        <div class="panel__row">
+          <button class="btn btn--spin" id="spin" type="button">SPIN</button>
+        </div>
+      </section>
+
+      <section class="log" aria-label="ログ">
+        <div class="log__title">RESULT LOG</div>
+        <div class="log__body" id="log" tabindex="0"></div>
+      </section>
+
+      <footer class="footer">
+        <div>※本アプリはファンメイドのデモです。実機/メーカー/カジノとは無関係で、実機のアートワークは使用していません。</div>
+        <div class="footer__small">（ローカルで開く場合は index.html を開くだけで動作します）</div>
+      </footer>
+
+      <!-- Paytable Modal -->
+      <dialog id="payDialog" class="dialog">
+        <form method="dialog" class="dialog__inner">
+          <div class="dialog__head">
+            <div class="dialog__title">PAYTABLE（簡易）</div>
+            <button class="btn btn--small" value="close" aria-label="閉じる">CLOSE</button>
+          </div>
+          <div class="dialog__body" id="payBody"></div>
+          <div class="dialog__foot">
+            <button class="btn" value="close">OK</button>
+          </div>
+        </form>
+      </dialog>
+
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
